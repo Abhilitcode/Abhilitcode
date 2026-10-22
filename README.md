@@ -74,7 +74,7 @@
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=Abhilitcode&show_icons=true&theme=nightowl&hide_border=true&include_all_commits=true&count_private=true" height="180">
+<img src="https://github-stats-extended.vercel.app/api?username=Abhilitcode&show_icons=true&theme=nightowl&hide_border=true&include_all_commits=true&count_private=true" height="180">
 
 <img src="https://streak-stats.demolab.com/?user=Abhilitcode&theme=nightowl&hide_border=true" height="180">
 
@@ -82,7 +82,7 @@
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Abhilitcode&theme=nightowl&hide_border=true&layout=compact&langs_count=8" height="180">
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Abhilitcode&theme=nightowl&hide_border=true&layout=compact&langs_count=8" height="180">
 
 </div>
 
