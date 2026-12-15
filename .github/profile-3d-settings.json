@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "profile-ai-theme.svg",
+  "backgroundColor": "#0D1117",
+  "foregroundColor": "#E6EDF3",
+  "strongColor": "#22D3EE",
+  "weakColor": "#8B949E",
+  "radarColor": "#A78BFA",
+  "growingAnimation": true,
+  "contribColors": ["#1B1F2A", "#3B2A7A", "#5B3FC4", "#8B5CF6", "#22D3EE"]
+}

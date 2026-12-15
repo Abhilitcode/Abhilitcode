@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="384" viewBox="0 0 520 384" role="img" aria-label="TikerTalk: Ask about stocks in plain English. The LLM selects a function, pulls market data from financial APIs and turns it into a readable insight, with handling for API failures and unexpected responses."><title>TikerTalk: Ask about stocks in plain English. The LLM selects a function, pulls market data from financial APIs and turns it into a readable insight, with handling for API failures and unexpected responses.</title>
+<defs>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".85"/><stop offset=".45" stop-color="#232838"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".6"/></linearGradient>
+<linearGradient id="tl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#3B82F6" stop-opacity=".22"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
+<clipPath id="cl"><rect width="520" height="384" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="520" height="384" fill="#0D1117"/>
+<ellipse cx="480" cy="10" rx="260" ry="170" fill="url(#gl)"/>
+</g>
+<rect x="1" y="1" width="518" height="382" rx="17" fill="none" stroke="url(#bd)" stroke-width="1.5"/>
+<text x="32" y="46" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#3B82F6">03 · LLM FUNCTION CALLING</text>
+<circle cx="476" cy="44" r="17" fill="#151A24" stroke="#232838"/>
+<path d="M470 50 L482 38 M473 38 H482 V47" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="89" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F5F7FB">TikerTalk</text>
+<text x="32" y="114" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#8B949E">Abhilitcode/TikerTalk-Real-Time-Stock-Insights</text>
+<rect x="32" y="129" width="56" height="3" rx="1.5" fill="url(#tl)"/>
+<text x="32" y="163" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#C9D1D9">Ask about stocks in plain English. The LLM selects a</text>
+<text x="32" y="187" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#C9D1D9">function, pulls market data from financial APIs and turns it</text>
+<text x="32" y="211" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#C9D1D9">into a readable insight, with handling for API failures and</text>
+<text x="32" y="235" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#C9D1D9">unexpected responses.</text>
+<rect x="32" y="282" width="151" height="28" rx="8" fill="#3B82F6" fill-opacity=".10" stroke="#3B82F6" stroke-opacity=".45"/>
+<text x="107" y="300.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#E6EDF3">Function calling</text>
+<rect x="191" y="282" width="151" height="28" rx="8" fill="#3B82F6" fill-opacity=".10" stroke="#3B82F6" stroke-opacity=".45"/>
+<text x="266" y="300.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#E6EDF3">Market data APIs</text>
+<rect x="350" y="282" width="135" height="28" rx="8" fill="#3B82F6" fill-opacity=".10" stroke="#3B82F6" stroke-opacity=".45"/>
+<text x="417" y="300.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#E6EDF3">Error handling</text>
+<line x1="32" y1="330" x2="488" y2="330" stroke="#232838"/>
+<text x="32" y="360" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#9BA5B1" xml:space="preserve"><tspan>Python</tspan><tspan fill="#22D3EE"> · </tspan><tspan>OpenAI</tspan><tspan fill="#22D3EE"> · </tspan><tspan>Yahoo Finance</tspan><tspan fill="#22D3EE"> · </tspan><tspan>Streamlit</tspan></text>
+</svg>
