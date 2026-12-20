@@ -40,6 +40,7 @@ MONO = "'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liber
 ICON_COLOR_OVERRIDES = {
     "numpy": "4DABCF", "pandas": "E70488", "github": "F0F6FC", "openai": "F0F6FC",
     "modelcontextprotocol": "F0F6FC", "amazonaws": "FF9900", "mysql": "5B9BD5",
+    "nginx": "2FBF71",
 }
 
 # Simple line glyphs (24x24, stroked) for concepts that have no brand logo.
@@ -69,7 +70,7 @@ BANNER_TAGS = ["LLMs", "RAG", "AI Agents", "LoRA / QLoRA", "LLM Evaluation"]
 SECTIONS = [
     ("about", "01", "About Me", "// whoami"),
     ("stack", "02", "Tech Stack", "// tools I build with"),
-    ("projects", "03", "Featured Projects", "// selected AI work"),
+    ("projects", "03", "Featured Projects", "// problem → solution → impact"),
     ("analytics", "04", "GitHub Analytics", "// live stats"),
     ("contributions", "05", "Contribution Activity", "// commit history"),
 ]
@@ -87,46 +88,77 @@ STACK = [
     ("ML & Vision", [("PyTorch", "pytorch"), ("TensorFlow", "tensorflow"), ("Keras", "keras"),
                      ("scikit-learn", "scikitlearn"), ("OpenCV", "opencv"), ("NumPy", "numpy"),
                      ("Pandas", "pandas"), ("Matplotlib", "chart"), ("Plotly", "plotly")]),
-    ("Apps & Cloud", [("Streamlit", "streamlit"), ("FastAPI", "fastapi"), ("Docker", "docker"),
-                      ("AWS", "amazonaws"), ("Amazon S3", "amazons3"), ("Amazon EC2", "amazonec2"),
-                      ("CloudWatch", "amazoncloudwatch"), ("GitHub Actions", "githubactions")]),
+    ("Apps & Data", [("Streamlit", "streamlit"), ("FastAPI", "fastapi"), ("Supabase", "supabase"),
+                     ("PostgreSQL", "postgresql")]),
+    ("Cloud & MLOps", [("Docker", "docker"), ("AWS", "amazonaws"), ("Amazon EC2", "amazonec2"),
+                       ("Amazon S3", "amazons3"), ("CloudWatch", "amazoncloudwatch"), ("Nginx", "nginx"),
+                       ("GitHub Actions", "githubactions")]),
     ("Tools", [("Git", "git"), ("GitHub", "github"), ("VS Code", "visualstudiocode")]),
 ]
 
+# Full-width case studies: business problem -> solution -> impact, with proof points.
+CASE_STUDIES = [
+    dict(slug="financial-ai-assistant", accent=(PURPLE, BLUE),
+         kicker="CASE STUDY 01  ·  AGENTIC AI  ·  LIVE ON AWS",
+         title="Financial AI Assistant",
+         subtitle="Agentic financial planning & simulation  ·  Abhilitcode/amazon-financial-agent",
+         problem=("Big money decisions such as a new EMI, a large purchase or a rent increase "
+                  "are usually made without seeing their effect on future savings. Spreadsheets "
+                  "are tedious, and a plain chatbot can't be trusted to do the math."),
+         solution=("Users ask in plain English or by voice (English / Hindi). An OpenAI agent "
+                   "picks from 10 MCP tools while a deterministic Python engine does every "
+                   "calculation. Supabase Auth and Row Level Security keep each user's data private."),
+         impact=("Answers \u201cCan I afford this?\u201d with a month-by-month cash-flow projection, "
+                 "compares scenarios side by side, and finds the largest monthly commitment that "
+                 "still protects the savings goal and emergency buffer."),
+         metrics=[("834", "tests passing"), ("16", "RLS policies"), ("10", "MCP tools"),
+                  ("28/30", "agent eval cases"), ("Live", "AWS EC2 · HTTPS")],
+         stack=["Python", "OpenAI", "MCP", "FastAPI", "Streamlit", "Supabase", "PostgreSQL",
+                "Docker", "AWS EC2", "Nginx"]),
+    dict(slug="kyc-verification", accent=(CYAN, BLUE),
+         kicker="CASE STUDY 02  ·  COMPUTER VISION  ·  RAG",
+         title="AI KYC Verification",
+         subtitle="AI-assisted identity verification  ·  Abhilitcode/video-kyc-ai-verification",
+         problem=("Manual KYC review is slow and inconsistent: an officer must read the ID, "
+                  "compare the face with the document, judge a video for liveness and then "
+                  "apply policy, one application at a time."),
+         solution=("OCR, dlib face matching and blink / lip-movement liveness checks turn each "
+                   "application into evidence. Hybrid RAG retrieves the relevant KYC policy, and "
+                   "a guardrailed GPT-5-mini makes the call."),
+         impact=("Every application gets the same checks and a PASS, REVIEW or FAIL decision "
+                 "with an evidence-based reason. Only uncertain cases go to a human, and "
+                 "per-stage latency is tracked in CloudWatch."),
+         metrics=[("3", "automated checks"), ("80:20", "semantic : keyword RAG"),
+                  ("3-way", "PASS · REVIEW · FAIL"), ("Per stage", "CloudWatch latency")],
+         stack=["Python", "OpenCV", "dlib", "EasyOCR", "OpenAI", "RAG", "Streamlit",
+                "Amazon S3", "CloudWatch"]),
+]
+
+# Compact cards (two per row): one line each for problem, solution, impact.
 PROJECTS = [
-    dict(slug="financial-ai-assistant", idx="01", accent=(PURPLE, BLUE),
-         kicker="AGENTIC AI  ·  LIVE ON AWS",
-         title="Financial AI Assistant", repo="amazon-financial-agent",
-         desc=("Conversational planning agent that checks affordability, simulates cash "
-               "flow and compares what-if scenarios. An OpenAI agent routes each request to "
-               "10 MCP tools backed by a deterministic Python engine."),
-         metrics=["10 MCP tools", "53 passing tests", "28/30 trace eval"],
-         stack=["Python", "OpenAI", "MCP", "FastAPI", "Docker", "AWS EC2"]),
-    dict(slug="kyc-verification", idx="02", accent=(CYAN, BLUE),
-         kicker="COMPUTER VISION  ·  RAG",
-         title="AI KYC Verification", repo="video-kyc-ai-verification",
-         desc=("Automated identity checks: OCR, face matching and video liveness produce "
-               "evidence, hybrid RAG retrieves the KYC policy, and a guardrailed GPT-5-mini "
-               "returns PASS\u00a0/\u00a0REVIEW\u00a0/\u00a0FAIL."),
-         metrics=["Hybrid RAG", "LLM guardrails", "CloudWatch metrics"],
-         stack=["OpenCV", "dlib", "EasyOCR", "OpenAI", "S3", "CloudWatch"]),
     dict(slug="tikertalk", idx="03", accent=(BLUE, CYAN),
          kicker="LLM FUNCTION CALLING",
          title="TikerTalk", repo="TikerTalk-Real-Time-Stock-Insights",
-         desc=("Ask about stocks in plain English. The LLM selects a function, pulls market "
-               "data from financial APIs and turns it into a readable insight, with handling "
-               "for API failures and unexpected responses."),
-         metrics=["Function calling", "Market data APIs", "Error handling"],
+         problem="Stock data is scattered across APIs and dashboards.",
+         solution="GPT picks one of 5 market-data functions and calls Yahoo Finance APIs.",
+         impact="Plain-English answers built on live data, not model memory.",
          stack=["Python", "OpenAI", "Yahoo Finance", "Streamlit"]),
     dict(slug="voice-pdf-chatbot", idx="04", accent=(LAVENDER, CYAN),
          kicker="RAG  ·  VOICE",
          title="Voice-Powered PDF Chatbot", repo="Voice_Powered_PDF_Chatbot",
-         desc=("Talk to your PDFs. Speech is transcribed, documents are chunked and embedded "
-               "into a FAISS index, and a LangChain conversational retrieval chain answers "
-               "with chat memory."),
-         metrics=["Multi-PDF", "Conversation memory", "Voice input"],
+         problem="Finding answers in long PDFs means manual searching.",
+         solution="Voice in, FAISS retrieval, LangChain answers with memory.",
+         impact="Hands-free answers grounded in the user's own documents.",
          stack=["Python", "LangChain", "FAISS", "OpenAI", "Streamlit"]),
 ]
+
+ACHIEVEMENT = dict(
+    kicker="GITHUB ACHIEVEMENT",
+    title="Pull Shark",
+    text=("Earned by merging pull request #1 into amazon-financial-agent: Supabase "
+          "authentication with per-user data isolation."),
+    cta="View on GitHub",
+)
 
 SOCIALS = [
     ("linkedin", "LinkedIn", "linkedin"),
@@ -384,53 +416,141 @@ def stack():
 # --------------------------------------------------------------------------- #
 # Project cards
 # --------------------------------------------------------------------------- #
+def _panel_text(lines, x, y, size, color, lh):
+    return "".join(f'<text x="{x}" y="{y + i * lh:.0f}" font-family="{SANS}" font-size="{size}" '
+                   f'fill="{color}">{escape(ln)}</text>' for i, ln in enumerate(lines))
+
+
+def case_studies():
+    W = 960
+    pad, gap = 32, 16
+    col_w = (W - 2 * pad - 2 * gap) / 3
+    for c in CASE_STUDIES:
+        a1, a2 = c["accent"]
+        cols = [("PROBLEM", c["problem"], "#F472B6"), ("SOLUTION", c["solution"], a1),
+                ("IMPACT", c["impact"], CYAN)]
+        wrapped = [wrap(t, 15, col_w - 50) for _, t, _ in cols]
+        n = max(len(w) for w in wrapped)
+        panel_top, panel_h = 134, 64 + n * 22 + 10
+        m_top = panel_top + panel_h + 22
+        m_h = 76
+        H = m_top + m_h + 70
+        o = [svg_open(W, H, f'{c["title"]}. Problem: {c["problem"]} Solution: {c["solution"]} '
+                            f'Impact: {c["impact"]}')]
+        o.append(f'''<defs>{ACCENT_DEFS}
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a1}" stop-opacity=".9"/><stop offset=".5" stop-color="{LINE}"/><stop offset="1" stop-color="{a2}" stop-opacity=".7"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="{a1}" stop-opacity=".20"/><stop offset="1" stop-color="{a1}" stop-opacity="0"/></radialGradient>
+<clipPath id="cl"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>''')
+        o.append(f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="{CARD}"/>'
+                 f'<ellipse cx="{W - 60}" cy="0" rx="380" ry="200" fill="url(#gl)"/></g>')
+        o.append(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="17" fill="none" stroke="url(#bd)" stroke-width="1.6"/>')
+        o.append(f'<text x="{pad}" y="46" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1.4" fill="{a1}">{escape(c["kicker"])}</text>')
+        o.append(f'<circle cx="{W - 48}" cy="46" r="17" fill="{CHIP}" stroke="{LINE}"/>')
+        o.append(f'<path d="M{W - 54} 52 L{W - 42} 40 M{W - 51} 40 H{W - 42} V49" fill="none" stroke="{TEXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<text x="{pad}" y="88" font-family="{SANS}" font-size="31" font-weight="700" fill="#F5F7FB">{escape(c["title"])}</text>')
+        o.append(f'<text x="{pad}" y="114" font-family="{MONO}" font-size="13" fill="{MUTED}">{escape(c["subtitle"])}</text>')
+        for i, ((label, _, col), lines) in enumerate(zip(cols, wrapped)):
+            x = pad + i * (col_w + gap)
+            o.append(f'<rect x="{x:.0f}" y="{panel_top}" width="{col_w:.0f}" height="{panel_h}" rx="12" fill="{CHIP}" stroke="{LINE}"/>')
+            o.append(f'<rect x="{x:.0f}" y="{panel_top}" width="{col_w:.0f}" height="3" rx="1.5" fill="{col}" opacity=".85"/>')
+            o.append(f'<text x="{x + 18:.0f}" y="{panel_top + 34}" font-family="{MONO}" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="{col}">0{i + 1}  {label}</text>')
+            o.append(_panel_text(lines, round(x + 18), panel_top + 62, 15, "#C9D1D9", 22))
+        # metric tiles
+        k = len(c["metrics"])
+        tw = (W - 2 * pad - (k - 1) * 12) / k
+        for i, (val, lab) in enumerate(c["metrics"]):
+            x = pad + i * (tw + 12)
+            o.append(f'<rect x="{x:.0f}" y="{m_top}" width="{tw:.0f}" height="{m_h}" rx="12" fill="{a1}" fill-opacity=".07" stroke="{a1}" stroke-opacity=".35"/>')
+            o.append(f'<text x="{x + tw / 2:.0f}" y="{m_top + 36}" text-anchor="middle" font-family="{SANS}" font-size="25" font-weight="700" fill="url(#acc)">{escape(val)}</text>')
+            o.append(f'<text x="{x + tw / 2:.0f}" y="{m_top + 59}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(lab)}</text>')
+        sy = m_top + m_h + 22
+        o.append(f'<line x1="{pad}" y1="{sy}" x2="{W - pad}" y2="{sy}" stroke="{LINE}"/>')
+        parts = []
+        for i, st in enumerate(c["stack"]):
+            if i:
+                parts.append(f'<tspan fill="{a2}"> · </tspan>')
+            parts.append(f'<tspan>{escape(st)}</tspan>')
+        o.append(f'<text x="{pad}" y="{sy + 30}" font-family="{MONO}" font-size="13" fill="#9BA5B1" xml:space="preserve">{"".join(parts)}</text>')
+        assert mono_w(" · ".join(c["stack"]), 13) < W - 2 * pad, c["slug"]
+        o.append('</svg>')
+        write(f'case-{c["slug"]}.svg', "\n".join(o))
+
+
+def _card_body_end(p, W):
+    y = 162
+    for text in (p["problem"], p["solution"], p["impact"]):
+        y += 23 + len(wrap(text, 15.5, W - 64)) * 22 + 12
+    return y
+
+
 def cards():
-    W, H = 520, 384
+    W = 520
+    body_end = max(_card_body_end(p, W) for p in PROJECTS)
+    H = body_end + 66
     for p in PROJECTS:
         a1, a2 = p["accent"]
-        o = [svg_open(W, H, f'{p["title"]}: {p["desc"]}')]
+        o = [svg_open(W, H, f'{p["title"]}. Problem: {p["problem"]} Solution: {p["solution"]} Impact: {p["impact"]}')]
         o.append(f'''<defs>
 <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a1}" stop-opacity=".85"/><stop offset=".45" stop-color="{LINE}"/><stop offset="1" stop-color="{a2}" stop-opacity=".6"/></linearGradient>
 <linearGradient id="tl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a1}"/><stop offset="1" stop-color="{a2}"/></linearGradient>
 <radialGradient id="gl"><stop offset="0" stop-color="{a1}" stop-opacity=".22"/><stop offset="1" stop-color="{a1}" stop-opacity="0"/></radialGradient>
 <clipPath id="cl"><rect width="{W}" height="{H}" rx="18"/></clipPath>
 </defs>''')
-        o.append('<g clip-path="url(#cl)">')
-        o.append(f'<rect width="{W}" height="{H}" fill="{CARD}"/>')
-        o.append(f'<ellipse cx="{W - 40}" cy="10" rx="260" ry="170" fill="url(#gl)"/>')
-        o.append('</g>')
+        o.append(f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="{CARD}"/><ellipse cx="{W - 40}" cy="10" rx="260" ry="170" fill="url(#gl)"/></g>')
         o.append(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="17" fill="none" stroke="url(#bd)" stroke-width="1.5"/>')
-        # header row
-        o.append(f'<text x="32" y="46" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1.4" fill="{a1}">'
-                 f'{p["idx"]} · {escape(p["kicker"])}</text>')
-        # arrow button
+        o.append(f'<text x="32" y="46" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1.4" fill="{a1}">{p["idx"]} · {escape(p["kicker"])}</text>')
         o.append(f'<circle cx="{W - 44}" cy="44" r="17" fill="{CHIP}" stroke="{LINE}"/>')
         o.append(f'<path d="M{W - 50} 50 L{W - 38} 38 M{W - 47} 38 H{W - 38} V47" fill="none" stroke="{TEXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
         o.append(f'<text x="32" y="89" font-family="{SANS}" font-size="28" font-weight="700" fill="#F5F7FB">{escape(p["title"])}</text>')
         o.append(f'<text x="32" y="114" font-family="{MONO}" font-size="13" fill="{MUTED}">Abhilitcode/{escape(p["repo"])}</text>')
         o.append(f'<rect x="32" y="129" width="56" height="3" rx="1.5" fill="url(#tl)"/>')
-        lines = wrap(p["desc"], 16, W - 64)
-        assert len(lines) <= 5, (p["slug"], lines)
-        for i, ln in enumerate(lines):
-            o.append(f'<text x="32" y="{163 + i * 24}" font-family="{SANS}" font-size="16" fill="#C9D1D9">{escape(ln)}</text>')
-        # metric chips
-        mx, my = 32, 282
-        for m in p["metrics"]:
-            w = mono_w(m, 13) + 22
-            assert mx + w <= W - 32, (p["slug"], m)
-            o.append(f'<rect x="{mx:.0f}" y="{my}" width="{w:.0f}" height="28" rx="8" fill="{a1}" fill-opacity=".10" stroke="{a1}" stroke-opacity=".45"/>')
-            o.append(f'<text x="{mx + w / 2:.0f}" y="{my + 18.5}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{TEXT}">{escape(m)}</text>')
-            mx += w + 8
-        # stack line
-        o.append(f'<line x1="32" y1="330" x2="{W - 32}" y2="330" stroke="{LINE}"/>')
-        parts, sx = [], 32
-        for i, s in enumerate(p["stack"]):
+        y = 162
+        for label, text, col in (("PROBLEM", p["problem"], "#F472B6"), ("SOLUTION", p["solution"], a1), ("IMPACT", p["impact"], CYAN)):
+            o.append(f'<text x="32" y="{y}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="{col}">{label}</text>')
+            lines = wrap(text, 15.5, W - 64)
+            assert len(lines) <= 2, (p["slug"], label, lines)
+            o.append(_panel_text(lines, 32, y + 23, 15.5, "#C9D1D9", 22))
+            y += 23 + len(lines) * 22 + 12
+        ly = body_end + 2
+        o.append(f'<line x1="32" y1="{ly}" x2="{W - 32}" y2="{ly}" stroke="{LINE}"/>')
+        parts = []
+        for i, st in enumerate(p["stack"]):
             if i:
                 parts.append(f'<tspan fill="{a2}"> · </tspan>')
-            parts.append(f'<tspan>{escape(s)}</tspan>')
-        o.append(f'<text x="32" y="360" font-family="{MONO}" font-size="13" fill="#9BA5B1" xml:space="preserve">{"".join(parts)}</text>')
+            parts.append(f'<tspan>{escape(st)}</tspan>')
+        o.append(f'<text x="32" y="{ly + 32}" font-family="{MONO}" font-size="13" fill="#9BA5B1" xml:space="preserve">{"".join(parts)}</text>')
         o.append('</svg>')
         write(f'project-{p["slug"]}.svg', "\n".join(o))
+
+
+def achievement():
+    W = 960
+    a = ACHIEVEMENT
+    cw = mono_w(a["cta"], 13) + 44
+    cx = W - 28 - cw
+    lines = wrap(a["text"], 15, cx - 24 - 140)
+    H = 100 + len(lines) * 21
+    cy = H / 2
+    o = [svg_open(W, H, f'{a["kicker"]}: {a["title"]}. {a["text"]}')]
+    o.append(f'<defs>{ACCENT_DEFS}<radialGradient id="g"><stop offset="0" stop-color="{BLUE}" stop-opacity=".25"/>'
+             f'<stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>'
+             f'<style>.sw{{animation:sw 3.6s ease-in-out infinite}}@keyframes sw{{0%,100%{{transform:translateX(0)}}50%{{transform:translateX(6px)}}}}'
+             f'@media (prefers-reduced-motion: reduce){{.sw{{animation:none}}}}</style></defs>')
+    o.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="{CARD}" stroke="{LINE}"/>')
+    o.append(f'<g transform="translate(0,{cy - 62:.0f})">'
+             f'<circle cx="80" cy="62" r="60" fill="url(#g)"/>'
+             f'<circle cx="80" cy="62" r="36" fill="{CHIP}" stroke="url(#acc)" stroke-width="2"/>'
+             f'<g class="sw"><path d="M62 66 C70 64 76 52 78 40 C84 50 90 60 98 66 Z" fill="url(#acc)"/></g>'
+             f'<path d="M56 74 q6 -5 12 0 t12 0 t12 0 t12 0" fill="none" stroke="{CYAN}" stroke-width="2.2" stroke-linecap="round"/></g>')
+    o.append(f'<text x="140" y="38" font-family="{MONO}" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="{LAVENDER}">{escape(a["kicker"])}</text>')
+    o.append(f'<text x="140" y="68" font-family="{SANS}" font-size="26" font-weight="700" fill="#F5F7FB">{escape(a["title"])}</text>')
+    o.append(_panel_text(lines, 140, 96, 15, "#C9D1D9", 21))
+    o.append(f'<rect x="{cx:.0f}" y="{cy - 18:.0f}" width="{cw:.0f}" height="36" rx="10" fill="{CHIP}" stroke="url(#acc)" stroke-opacity=".8"/>')
+    o.append(f'<text x="{cx + 16:.0f}" y="{cy + 5:.0f}" font-family="{MONO}" font-size="13" fill="{TEXT}">{escape(a["cta"])}</text>')
+    ax = cx + cw - 20
+    o.append(f'<path d="M{ax - 4} {cy + 4:.0f} L{ax + 4} {cy - 4:.0f} M{ax - 2} {cy - 4:.0f} H{ax + 4} V{cy + 2:.0f}" fill="none" stroke="{MUTED}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append('</svg>')
+    write("achievement-pull-shark.svg", "".join(o))
 
 
 # --------------------------------------------------------------------------- #
@@ -456,6 +576,8 @@ if __name__ == "__main__":
     headers()
     footer()
     stack()
+    case_studies()
     cards()
+    achievement()
     socials()
     print("assets written to", OUT)

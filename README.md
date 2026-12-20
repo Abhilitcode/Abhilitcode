@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Abhilitcode">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3000&pause=1000&color=22D3EE&center=true&vCenter=true&width=760&height=44&lines=Building+LLM+agents+with+tool+calling+%2B+MCP;Designing+policy-aware+RAG+pipelines+with+guardrails;Fine-tuning+LLMs+with+LoRA+%2F+QLoRA;Evaluating+LLM+systems+before+shipping+them;Deploying+GenAI+apps+on+AWS+with+Docker" alt="Building LLM agents, RAG pipelines, fine-tuned and evaluated LLM systems" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3000&pause=1000&color=22D3EE&center=true&vCenter=true&width=760&height=44&lines=Building+LLM+agents+with+tool+calling+%2B+MCP;Designing+policy-aware+RAG+pipelines+with+guardrails;Fine-tuning+LLMs+with+LoRA+%2F+QLoRA;Evaluating+LLM+systems+before+shipping+them;Shipping+secure+multi-user+GenAI+apps+on+AWS" alt="Building LLM agents, RAG pipelines, fine-tuned and evaluated LLM systems" />
   </a>
 </p>
 
@@ -42,7 +42,7 @@ class AbhishekKhale:
     focus    = ["LLMs", "RAG", "AI Agents", "Fine-tuning (LoRA / QLoRA)", "LLM Evaluation"]
     building = "Agentic AI, RAG and LLM applications built for production"
     approach = "Deterministic engines + guardrails + tests & evals around the model"
-    ships_on = ["Streamlit", "FastAPI", "Docker", "AWS"]
+    ships_on = ["Streamlit", "FastAPI", "Supabase", "Docker", "AWS"]
     learning = "DSA & problem solving, every day"
     ask_me   = ["ML", "GenAI", "RAG", "LLMs", "Computer Vision", "Python"]
 ```
@@ -53,7 +53,7 @@ class AbhishekKhale:
 <img src="assets/header-stack.svg" width="100%" alt="Tech Stack" />
 
 <p align="center">
-  <img src="assets/tech-stack.svg" width="100%" alt="Tech stack: Python, C, SQL · Large Language Models, OpenAI, Hugging Face, Transformers, LangChain, RAG, FAISS, Prompt Engineering · Model Fine-tuning, LoRA / QLoRA, LLM Evaluation, AI Agents, MCP · PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Pandas, Matplotlib, Plotly · Streamlit, FastAPI, Docker, AWS, Amazon S3, Amazon EC2, CloudWatch, GitHub Actions · Git, GitHub, VS Code" />
+  <img src="assets/tech-stack.svg" width="100%" alt="Tech stack: Python, C, SQL · Large Language Models, OpenAI, Hugging Face, Transformers, LangChain, RAG, FAISS, Prompt Engineering · Model Fine-tuning, LoRA / QLoRA, LLM Evaluation, AI Agents, MCP · PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, NumPy, Pandas, Matplotlib, Plotly · Streamlit, FastAPI, Supabase, PostgreSQL · Docker, AWS, Amazon EC2, Amazon S3, CloudWatch, Nginx, GitHub Actions · Git, GitHub, VS Code" />
 </p>
 
 <br />
@@ -62,17 +62,26 @@ class AbhishekKhale:
 <img src="assets/header-projects.svg" width="100%" alt="Featured Projects" />
 
 <p align="center">
-  <a href="https://github.com/Abhilitcode/amazon-financial-agent"><img src="assets/project-financial-ai-assistant.svg" width="49%" alt="Financial AI Assistant: agentic financial planning and simulation with OpenAI, MCP tools, FastAPI, Docker and AWS EC2" /></a>
-  <a href="https://github.com/Abhilitcode/video-kyc-ai-verification"><img src="assets/project-kyc-verification.svg" width="49%" alt="AI KYC Verification: OCR, face verification, liveness detection, hybrid RAG and guardrailed LLM decisioning" /></a>
+  <a href="https://github.com/Abhilitcode/amazon-financial-agent"><img src="assets/case-financial-ai-assistant.svg" width="100%" alt="Financial AI Assistant. Problem: big money decisions such as a new EMI, a large purchase or a rent increase are made without seeing their effect on future savings. Solution: users ask in plain English or by voice; an OpenAI agent picks from 10 MCP tools while a deterministic Python engine does every calculation; Supabase Auth and Row Level Security keep each user's data private. Impact: answers 'Can I afford this?' with a month-by-month cash-flow projection, compares scenarios and finds the largest safe monthly commitment. 834 tests passing, 16 RLS policies, 28/30 agent eval cases, live on AWS EC2." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Abhilitcode/TikerTalk-Real-Time-Stock-Insights"><img src="assets/project-tikertalk.svg" width="49%" alt="TikerTalk: OpenAI function calling over financial market data APIs" /></a>
-  <a href="https://github.com/Abhilitcode/Voice_Powered_PDF_Chatbot"><img src="assets/project-voice-pdf-chatbot.svg" width="49%" alt="Voice-Powered PDF Chatbot: voice input, LangChain conversational retrieval and FAISS" /></a>
+  <a href="https://smart-finance-hub.duckdns.org"><img src="https://img.shields.io/badge/LIVE%20DEMO-Try%20the%20app-8B5CF6?style=for-the-badge&labelColor=0D1117" alt="Live demo: Financial AI Assistant" /></a>
+  <a href="https://github.com/Abhilitcode/amazon-financial-agent"><img src="https://img.shields.io/badge/SOURCE-amazon--financial--agent-3B82F6?style=for-the-badge&labelColor=0D1117" alt="Source code" /></a>
+  <a href="https://github.com/Abhilitcode/amazon-financial-agent/pull/1"><img src="https://img.shields.io/badge/PR%20%231-Supabase%20auth%20%2B%20RLS-22D3EE?style=for-the-badge&labelColor=0D1117" alt="Pull request #1: Supabase authentication and per-user data isolation" /></a>
+  <a href="https://github.com/Abhilitcode/amazon-financial-agent/blob/main/AWS_DEPLOYMENT_GUIDE.md"><img src="https://img.shields.io/badge/AWS-Deployment%20guide-A78BFA?style=for-the-badge&labelColor=0D1117" alt="AWS deployment guide" /></a>
 </p>
 
+<br />
+
 <p align="center">
-  <a href="https://smart-finance-hub.duckdns.org"><img src="https://img.shields.io/badge/LIVE%20DEMO-Financial%20AI%20Assistant-8B5CF6?style=for-the-badge&labelColor=0D1117" alt="Live demo: Financial AI Assistant" /></a>
-  <a href="https://github.com/Abhilitcode/amazon-financial-agent/blob/main/AWS_DEPLOYMENT_GUIDE.md"><img src="https://img.shields.io/badge/AWS-Deployment%20Guide-22D3EE?style=for-the-badge&labelColor=0D1117" alt="AWS deployment guide" /></a>
+  <a href="https://github.com/Abhilitcode/video-kyc-ai-verification"><img src="assets/case-kyc-verification.svg" width="100%" alt="AI KYC Verification. Problem: manual KYC review is slow and inconsistent. Solution: OCR, dlib face matching and blink / lip-movement liveness checks produce evidence; hybrid RAG (80% semantic, 20% keyword) retrieves the KYC policy; a guardrailed GPT-5-mini decides. Impact: every application gets the same checks and a PASS, REVIEW or FAIL decision with an evidence-based reason; only uncertain cases go to a human; per-stage latency tracked in CloudWatch." /></a>
+</p>
+
+<br />
+
+<p align="center">
+  <a href="https://github.com/Abhilitcode/TikerTalk-Real-Time-Stock-Insights"><img src="assets/project-tikertalk.svg" width="49%" alt="TikerTalk. Problem: stock data is scattered across APIs and dashboards. Solution: GPT picks one of 5 market-data functions backed by Yahoo Finance APIs. Impact: plain-English answers built on live data, not model memory." /></a>
+  <a href="https://github.com/Abhilitcode/Voice_Powered_PDF_Chatbot"><img src="assets/project-voice-pdf-chatbot.svg" width="49%" alt="Voice-Powered PDF Chatbot. Problem: finding answers in long PDFs means manual searching. Solution: voice input, FAISS retrieval and a LangChain conversational chain with memory. Impact: hands-free answers grounded in the user's own documents." /></a>
 </p>
 
 <details>
@@ -91,6 +100,10 @@ class AbhishekKhale:
 
 <!-- ─────────────────────────── GITHUB ANALYTICS ─────────────────────────── -->
 <img src="assets/header-analytics.svg" width="100%" alt="GitHub Analytics" />
+
+<p align="center">
+  <a href="https://github.com/Abhilitcode?tab=achievements"><img src="assets/achievement-pull-shark.svg" width="100%" alt="GitHub achievement: Pull Shark, earned by merging pull request #1 into amazon-financial-agent (Supabase authentication with per-user data isolation)" /></a>
+</p>
 
 <p align="center">
   <img src="https://github-stats-extended.vercel.app/api?username=Abhilitcode&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&border_radius=12&bg_color=0D1117&title_color=A78BFA&icon_color=22D3EE&text_color=C9D1D9&ring_color=8B5CF6" height="175" alt="GitHub stats" />
