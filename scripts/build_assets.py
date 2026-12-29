@@ -100,20 +100,21 @@ STACK = [
 CASE_STUDIES = [
     dict(slug="financial-ai-assistant", accent=(PURPLE, BLUE),
          kicker="CASE STUDY 01  ·  AGENTIC AI  ·  LIVE ON AWS",
-         title="Financial AI Assistant",
-         subtitle="Agentic financial planning & simulation  ·  Abhilitcode/amazon-financial-agent",
+         title="Smart Finance Hub",
+         subtitle="Agentic financial planning in 7 languages  ·  Abhilitcode/amazon-financial-agent",
          problem=("Big money decisions such as a new EMI, a large purchase or a rent increase "
                   "are usually made without seeing their effect on future savings. Spreadsheets "
                   "are tedious, and a plain chatbot can't be trusted to do the math."),
-         solution=("Users ask in plain English or by voice (English / Hindi). An OpenAI agent "
-                   "picks from 10 MCP tools while a deterministic Python engine does every "
-                   "calculation. Supabase Auth and Row Level Security keep each user's data private."),
+         solution=("Users type or speak in 7 languages, from English and Hindi to Hinglish and "
+                   "Kannada, with Sarvam AI voice. An OpenAI agent picks from 10 MCP tools while a "
+                   "deterministic Python engine does every calculation, and Supabase Row Level "
+                   "Security keeps each user's data private."),
          impact=("Answers \u201cCan I afford this?\u201d with a month-by-month cash-flow projection, "
                  "compares scenarios side by side, and finds the largest monthly commitment that "
-                 "still protects the savings goal and emergency buffer."),
-         metrics=[("834", "tests passing"), ("16", "RLS policies"), ("10", "MCP tools"),
-                  ("28/30", "agent eval cases"), ("Live", "AWS EC2 · HTTPS")],
-         stack=["Python", "OpenAI", "MCP", "FastAPI", "Streamlit", "Supabase", "PostgreSQL",
+                 "still protects the savings goal and emergency buffer, in the user's own language."),
+         metrics=[("999", "tests passing"), ("7", "voice languages"), ("10", "MCP tools"),
+                  ("16", "RLS policies"), ("28/30", "agent eval cases")],
+         stack=["Python", "OpenAI", "MCP", "FastAPI", "React", "Sarvam AI", "Supabase",
                 "Docker", "AWS EC2", "Nginx"]),
     dict(slug="kyc-verification", accent=(CYAN, BLUE),
          kicker="CASE STUDY 02  ·  COMPUTER VISION  ·  RAG",
